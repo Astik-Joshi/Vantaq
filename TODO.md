@@ -65,20 +65,18 @@
 - [ ] Security headers (CSP, HSTS, X-Content-Type-Options, etc.)
 
 ## Phase 8: Testing
-
-- [ ] Unit tests for all utilities and components
-- [ ] Integration tests for API endpoints
+- [x] Unit tests for all utilities and components
+- [x] Isolated PostgreSQL/Redis integration tests for queue, workflow, API ownership, and recovery
 - [ ] E2E tests for critical user flows (Playwright)
-- [ ] Concurrency tests for worker processes
-- [ ] Load testing for job submission and processing
-- [ ] Verify 80%+ test coverage
+- [x] Separate-process worker contention, crash recovery, graceful shutdown, and database interruption tests
+- [x] Reproducible queue throughput, latency, retry, concurrency, and lease-recovery benchmarks
+- [ ] Reach 80% meaningful backend coverage (measured coverage currently remains below the configured threshold)
 
 ## Phase 9: CI/CD Pipeline
-
-- [ ] Docker build configuration
-- [ ] CI pipeline (test execution, build)
+- [x] Docker build configuration
+- [x] CI pipeline (test execution, build)
 - [ ] CD pipeline (deployment to staging/production)
-- [ ] Automated security scanning
+- [ ] Automated security scanning (planned in deployment workflow)
 
 ## Phase 1 Completion Notes
 

@@ -1,0 +1,177 @@
+{
+  "planHash": "326fa2aff01e93108cf920b934037b61cd5b2a6ae1491a6c1d8c48859b405e30",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-23T19:55:50.3728817Z",
+  "retryCount": 2,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "backend-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "$ tsc -p apps/api/tsconfig.json\r\n",
+        "durationMs": 1390
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "$ cd apps/api \u0026\u0026 vitest run\r\n\u001B[33mTesting types with tsc and vue-tsc is an experimental feature.\r\nBreaking changes might not follow SemVer, please pin Vitest\u0027s version when using it.\u001B[39m\r\n\r\n\u001B[7m\u001B[1m\u001B[36m RUN \u001B[39m\u001B[22m\u001B[27m \u001B[36mv1.6.1\u001B[39m \u001B[90mC:/Users/astik/Antigravity/Vantaq/apps/api\u001B[39m\r\n\r\n\u001B[90mstderr\u001B[2m | tests/worker.test.ts\u001B[2m \u003E \u001B[22m\u001B[2mworker - with Redis unavailable\u001B[2m \u003E \u001B[22m\u001B[2mgetWorkerStatus\u001B[2m \u003E \u001B[22m\u001B[2mhandles Redis connection errors with retry\u001B[22m\u001B[39m\r\nFailed to get queue stats: Error: Connection refused\r\n    at \u001B[90mC:\\Users\\astik\\Antigravity\\Vantaq\\apps\\api\\\u001B[39mtests\\worker.test.ts:968:34\r\n    at file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:135:14\r\n    at file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:60:26\r\n    at runTest (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:781:17)\r\n\u001B[90m    at processTicksAndRejections (node:internal/process/task_queues:95:5)\u001B[39m\r\n    at runSuite (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:909:15)\r\n    at runSuite (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:909:15)\r\n    at runSuite (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:909:15)\r\n    at runFiles (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:958:5)\r\n    at startTests (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:967:3)\r\n\r\n\u001B[90mstdout\u001B[2m | tests/worker.test.ts\u001B[2m \u003E \u001B[22m\u001B[2mworker - with Redis unavailable\u001B[2m \u003E \u001B[22m\u001B[2mregisterJobHandler\u001B[2m \u003E \u001B[22m\u001B[2mstill registers handlers when Redis unavailable\u001B[22m\u001B[39m\r\nJob handler registered for type: test-handler\r\n\r\n \u001B[32m\u2713\u001B[39m tests/worker.test.ts \u001B[2m (\u001B[22m\u001B[2m9 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[90m 24\u001B[2mms\u001B[22m\u001B[39m\r\n\u001B[90mstderr\u001B[2m | tests/submitJob.test.ts\u001B[2m \u003E \u001B[22m\u001B[2msubmitJob - submitJobHandler\u001B[2m \u003E \u001B[22m\u001B[2mwith Redis available\u001B[2m \u003E \u001B[22m\u001B[2mreturns error when job fails to enqueue\u001B[22m\u001B[39m\r\nEnqueue job error: Error: Redis write failed\r\n    at \u001B[90mC:\\Users\\astik\\Antigravity\\Vantaq\\apps\\api\\\u001B[39mtests\\submitJob.test.ts:188:40\r\n    at file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:135:14\r\n    at file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:60:26\r\n    at runTest (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:781:17)\r\n\u001B[90m    at processTicksAndRejections (node:internal/process/task_queues:95:5)\u001B[39m\r\n    at runSuite (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:909:15)\r\n    at runSuite (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:909:15)\r\n    at runSuite (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:909:15)\r\n    at runFiles (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js:958:5)\r\n    at startTests (file:///C:/Users/astik/Antigravity/Vantaq/node_modules/\u001B[4m.pnpm\u001B[24m/@vitest\u002Brunner@1.6.1/node_modules/\u001B[4m@vitest\u001B[24m/runner/dist/index.js\n\u2026[truncated]",
+        "durationMs": 7683,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 182,
+          "testsPassed": 180,
+          "testsFailed": 0,
+          "testsSkipped": 2,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "isolated-queue-workflow-integration",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": " Network vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4_default Creating \r\n Volume vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4_integration-postgres-data Creating \r\n Network vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4_default Creating \r\n Volume vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4_integration-postgres-data Creating \r\n Volume vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4_integration-postgres-data Created \r\n Volume vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4_integration-postgres-data Created \r\n Network vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4_default Created \r\n Network vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4_default Created \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-redis-1 Creating \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-postgres-1 Creating \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-postgres-1 Created \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-redis-1 Created \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-redis-1 Starting \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-postgres-1 Starting \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-redis-1 Started \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-postgres-1 Started \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-postgres-1 Waiting \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-redis-1 Waiting \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-redis-1 Healthy \r\n Container vantaq-integration-530ad5b4e7df4baabb7c58c96fcedbc4-postgres-1 Healthy \r\nPrisma schema loaded from prisma\\schema.prisma\r\n\r\n\u2714 Generated Prisma Client (v6.19.3) to .\\node_modules\\.pnpm\\@prisma\u002Bclient@6.19.3_prism_5c8ddc629ac4255893269ad278754ae9\\node_modules\\@prisma\\client in 293ms\r\n\r\nStart by importing your Prisma Client (See: https://pris.ly/d/importing-client)\r\n\r\nTip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate\r\n\r\nPrisma schema loaded from prisma\\schema.prisma\r\nDatasource \u0022db\u0022: PostgreSQL database \u0022vantaq_integration\u0022, schema \u0022public\u0022 at \u0022127.0.0.1:55432\u0022\r\n\r\n5 migrations found in prisma/migrations\r\n\r\nApplying migration \u006020261219212634_init\u0060\r\nApplying migration \u006020261223000000_job_queue_tables\u0060\r\nApplying migration \u006020261223010000_workflow_execution\u0060\r\nApplying migration \u006020261223020000_job_fencing\u0060\r\nApplying migration \u006020261224000000_durable_dead_letter\u0060\r\n\r\nThe following migration(s) have been applied:\r\n\r\nmigrations/\r\n  \u2514\u2500 20261219212634_init/\r\n    \u2514\u2500 migration.sql\r\n  \u2514\u2500 20261223000000_job_queue_tables/\r\n    \u2514\u2500 migration.sql\r\n  \u2514\u2500 20261223010000_workflow_execution/\r\n    \u2514\u2500 migration.sql\r\n  \u2514\u2500 20261223020000_job_fencing/\r\n    \u2514\u2500 migration.sql\r\n  \u2514\u2500 20261224000000_durable_dead_letter/\r\n    \u2514\u2500 migration.sql\r\n      \r\nAll migrations have been successfully applied.\r\n$ tsc -p apps/api/tsconfig.json\r\n\r\n\u001B[7m\u001B[1m\u001B[36m RUN \u001B[39m\u001B[22m\u001B[27m \u001B[36mv1.6.1\u001B[39m \u001B[90mC:/Users/astik/Antigravity/Vantaq/apps/api\u001B[39m\r\n\r\n\u001B[90mstdout\u001B[2m | tests/integration/queueWorkflow.integration.test.ts\u001B[2m \u003E \u001B[22m\u001B[2misolated PostgreSQL \u002B Redis queue/workflow integration\u001B[2m \u003E \u001B[22m\u001B[2msubmits through the API handler and executes through two competing workers\u001B[22m\u001B[39m\r\nJob handler registered for type: integration-d521fb39-4757-4fe4-84b8-ea6f23ad4757\r\n\r\n\u001B[90mstdout\u001B[2m | tests/integration/queueWorkflow.integration.test.ts\u001B[2m \u003E \u001B[22m\u001B[2misolated PostgreSQL \u002B Redis queue/workflow integration\u001B[2m \u003E \u001B[22m\u001B[2msubmits through the API handler and executes through two competing workers\u001B[22m\u001B[39m\r\nWorker integration-worker-a (integration-worker-a) starting with concurrency 2\r\nWorker integration-worker-b (integration-worker-b) starting with concurrency 2\r\n\r\n\u001B[90mstdout\u001B[2m | tests/integration/queueWorkflow.integration.test.ts\u001B[2m \u003E \u001B[22m\u001B[2misolated PostgreSQL \u002B Redis queue/workflow integration\u001B[2m \u003E \u001B[22m\u001B[2msubmits through the API handler and executes through two competing workers\u001B[22m\u001B[39m\r\nWorker\n\u2026[truncated]",
+        "durationMs": 39158
+      },
+      {
+        "name": "health-endpoint-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022success\u0022:true,\u0022data\u0022:{\u0022status\u0022:\u0022ok\u0022,\u0022timestamp\u0022:\u00222026-12-23T19:55:50.361Z\u0022}}\n--- server output ---\n$ pnpm run build \u0026\u0026 node apps/api/dist/server.js\r\n$ tsc -p apps/api/tsconfig.json\r\n(node:44236) [WRN_ERL_DEPRECATED_DEFAULT_EXPORT] DeprecationWarning: The default export of express-rate-limit is deprecated and will be removed in the next major version. Use the named export instead: import { rateLimit } from \u0027express-rate-limit\u0027. See https://express-rate-limit.github.io/WRN_ERL_DEPRECATED_DEFAULT_EXPORT/ for more information.\r\n(Use \u0060node --trace-deprecation ...\u0060 to show where the warning was created)\r\nServer is running on port 3305 in test mode\r\n",
+        "durationMs": 4642
+      }
+    ],
+    "executions": [
+      {
+        "source": "backend-build",
+        "resolvedExecutable": "C:\\Users\\astik\\AppData\\Roaming\\npm\\pnpm.CMD",
+        "args": [
+          "build"
+        ],
+        "cwd": "C:\\Users\\astik\\Antigravity\\Vantaq",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v20.17.0",
+        "packageManager": "pnpm",
+        "packageManagerExecutable": "C:\\Users\\astik\\AppData\\Roaming\\npm\\pnpm.CMD",
+        "packageManagerVersion": "12.29.0",
+        "cleanup": {
+          "RootProcessId": 42844,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Users\\astik\\AppData\\Roaming\\npm\\pnpm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\astik\\Antigravity\\Vantaq",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v20.17.0",
+        "packageManager": "pnpm",
+        "packageManagerExecutable": "C:\\Users\\astik\\AppData\\Roaming\\npm\\pnpm.CMD",
+        "packageManagerVersion": "12.29.0",
+        "cleanup": {
+          "RootProcessId": 23856,
+          "Completed": true,
+          "ProcessesObserved": 13,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "isolated-queue-workflow-integration",
+        "resolvedExecutable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "scripts/test-integration.ps1"
+        ],
+        "cwd": "C:\\Users\\astik\\Antigravity\\Vantaq",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 34244,
+          "Completed": true,
+          "ProcessesObserved": 57,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "health-endpoint-200",
+        "resolvedExecutable": "C:\\Users\\astik\\AppData\\Roaming\\npm\\pnpm.CMD",
+        "args": [
+          "dev"
+        ],
+        "cwd": "C:\\Users\\astik\\Antigravity\\Vantaq",
+        "env": {
+          "PORT": "3305",
+          "NODE_ENV": "test",
+          "DATABASE_URL": "postgresql://integration:integration@127.0.0.1:55432/vantaq_integration",
+          "REDIS_URL": "redis://127.0.0.1:56379",
+          "JWT_SECRET": "\u003Credacted\u003E",
+          "JWT_REFRESH_SECRET": "\u003Credacted\u003E"
+        },
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v20.17.0",
+        "packageManager": "pnpm",
+        "packageManagerExecutable": "C:\\Users\\astik\\AppData\\Roaming\\npm\\pnpm.CMD",
+        "packageManagerVersion": "12.29.0",
+        "cleanup": {
+          "RootProcessId": 44652,
+          "Completed": true,
+          "ProcessesObserved": 11,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

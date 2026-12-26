@@ -1,0 +1,258 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(uuid())
+  name        String?
+  email       String? @unique
+  password    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  apiKeys     APIKey[] @relation(name: "UserAPIKeys")
+  projects    Project[]
+  jobs        Job[]    @relation(name: "UserJobs")
+}
+
+model APIKey {
+  id          String   @id @default(uuid())
+  hash        String   @unique
+  name        String
+  description String?
+  permissions String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  project     Project  @relation(fields: [projectId], references: [id])
+  projectId   String
+  user        User?    @relation(name: "UserAPIKeys", fields: [userId], references: [id])
+  userId      String? @unique
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  slug        String  @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  owner       User     @relation(fields: [ownerId], references: [id])
+  ownerId     String
+  apiKeys     APIKey[]
+  queues      Queue[]
+  workflows   Workflow[]
+  jobs        Job[]    @relation(name: "ProjectJobs")
+  workers     Worker[] @relation(name: "WorkerProject")
+}
+
+model Queue {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  slug        String  @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  project     Project  @relation(fields: [projectId], references: [id])
+  projectId   String
+  jobs        Job[]
+}
+
+model Job {
+  id            String   @id @default(uuid())
+  queue         Queue    @relation(fields: [queueId], references: [id])
+  queueId       String
+  workflow      Workflow? @relation(name: "JobWorkflow", fields: [workflowId], references: [id])
+  workflowId    String?
+  title         String
+  description   String?
+  payload       Json?
+  status        JobStatus @default(WAITING)
+  priority      Int      @default(0)
+  maxAttempts   Int      @default(5)
+  scheduledAt   DateTime?
+  startedAt     DateTime?
+  completedAt   DateTime?
+  error         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  user          User?    @relation(name: "UserJobs", fields: [userId], references: [id])
+  userId        String?
+  jobAttempts   JobAttempt[] @relation(name: "JobAttemptJob")
+  project       Project? @relation(name: "ProjectJobs", fields: [projectId], references: [id])
+  projectId     String?
+}
+
+model JobAttempt {
+  id          String   @id @default(uuid())
+  jobId       String
+  job         Job?     @relation(name: "JobAttemptJob", fields: [jobId], references: [id])
+  workerId     String
+  startedAt    DateTime
+  completedAt  DateTime?
+  status       String
+  error        String?
+  duration     Float?
+  createdAt    DateTime @default(now())
+}
+
+model Worker {
+  id            String       @id @default(uuid())
+  workerId      String       @unique
+  name          String?
+  status        WorkerStatus @default(OFFLINE)
+  projectId     String?
+  project       Project?     @relation(name: "WorkerProject", fields: [projectId], references: [id])
+  lastHeartbeat DateTime?
+  concurrency   Int          @default(1)
+  activeJobs    Int          @default(0)
+  processedJobs Int          @default(0)
+  succeededJobs Int          @default(0)
+  failedJobs    Int          @default(0)
+  startedAt     DateTime     @default(now())
+  processId     String?
+  updatedAt     DateTime     @updatedAt
+}
+
+model Workflow {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  definition  Json?    // JSONB workflow definition
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  project     Project  @relation(fields: [projectId], references: [id])
+  projectId   String
+  jobs        Job[]    @relation(name: "JobWorkflow")
+  tasks       WorkflowTask[]
+  executions  WorkflowExecution[]
+}
+
+model WorkflowExecution {
+  id          String                  @id
+  workflowId  String                  @map("workflow_id")
+  workflow    Workflow                @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  status      String                  @default("PENDING")
+  definition  Json
+  startedAt   DateTime?               @map("started_at")
+  completedAt DateTime?               @map("completed_at")
+  createdAt   DateTime                @default(now()) @map("created_at")
+  updatedAt   DateTime                @updatedAt @map("updated_at")
+  tasks       WorkflowExecutionTask[]
+
+  @@index([workflowId, createdAt])
+  @@index([status])
+  @@map("workflow_executions")
+}
+
+model WorkflowExecutionTask {
+  executionId String            @map("execution_id")
+  taskId      String            @map("task_id")
+  execution   WorkflowExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+  jobId       String?           @unique @map("job_id")
+  status      String            @default("PENDING")
+  output      Json?
+  error       String?
+  startedAt   DateTime?         @map("started_at")
+  completedAt DateTime?         @map("completed_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+
+  @@id([executionId, taskId])
+  @@index([jobId])
+  @@map("workflow_execution_tasks")
+}
+
+model QueueJobAttempt {
+  id            String    @id
+  jobId         String    @map("job_id")
+  attemptNumber Int       @map("attempt_number")
+  workerId      String    @map("worker_id")
+  generation    Int
+  status        String
+  startedAt     DateTime  @default(now()) @map("started_at")
+  completedAt   DateTime? @map("completed_at")
+  errorMessage  String?   @map("error_message")
+  result        Json?
+
+  @@unique([jobId, attemptNumber])
+  @@unique([jobId, generation])
+  @@index([jobId, startedAt])
+  @@map("job_attempts")
+}
+
+model DeadLetterJob {
+  id             String    @id
+  jobId          String    @unique @map("job_id")
+  originalPayload Json?    @map("original_payload")
+  failureReason  String    @map("failure_reason")
+  attemptCount   Int       @map("attempt_count")
+  failedAt       DateTime  @default(now()) @map("failed_at")
+  replayCount    Int       @default(0) @map("replay_count")
+  lastReplayedAt DateTime? @map("last_replayed_at")
+  lastReplayedBy String?   @map("last_replayed_by")
+
+  @@index([failedAt])
+  @@map("dead_letter_jobs")
+}
+
+model DeadLetterReplay {
+  id             String   @id
+  deadLetterId   String   @map("dead_letter_id")
+  jobId          String   @map("job_id")
+  requestKey     String   @unique @map("request_key")
+  requestedBy    String   @map("requested_by")
+  requestedAt    DateTime @default(now()) @map("requested_at")
+
+  @@index([deadLetterId, requestedAt])
+  @@map("dead_letter_replays")
+}
+
+model WorkflowTask {
+  id          String   @id @default(uuid())
+  workflow    Workflow @relation(fields: [workflowId], references: [id])
+  workflowId  String
+  title       String
+  description String?
+  status      TaskStatus @default(PENDING)
+  order       Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditEvent {
+  id          String   @id @default(uuid())
+  eventType   String
+  entityType  String
+  entityId    String
+  action      String
+  details     Json?
+  userId      String?
+  createdAt   DateTime @default(now())
+}
+
+enum JobStatus {
+  WAITING
+  DELAYED
+  ACTIVE
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum WorkerStatus {
+  ONLINE
+  OFFLINE
+  BUSY
+  ERROR
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+  CANCELLED
+}

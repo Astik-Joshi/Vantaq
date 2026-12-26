@@ -121,3 +121,30 @@ All documentation has been verified for:
 3. Add monitoring alert for jobs stuck in ACTIVE state > LEASE_DURATION
 4. Consider adding a "paused" state for queues during deployment
 5. Document idempotence requirements and patterns for job developers
+
+## Reliability and fault-injection validation
+
+- The isolated integration runner now creates a unique Compose project and a dedicated
+  PostgreSQL volume so a container stop/restart preserves the disposable database. It
+  validates project/container/volume identity before fault injection and removes only
+  resources from that generated project. The development database is not migrated or
+  truncated.
+- Fixed the nested DLQ integration test and added an authenticated API submission test
+  that verifies a real worker handler's persisted result through the job status endpoint.
+- Fixed the Express job-submit adapter to pass the already-parsed body as a Web `Request`.
+  DLQ replay now creates a new job ID, leaving the original failed job and attempt history
+  unchanged; a replay is still idempotent by request key.
+- Latest isolated PostgreSQL/Redis integration run: 16/16 passed. This includes separate
+  Node worker processes competing for work, lease renewal, generation fencing, forced
+  crash/recovery, graceful shutdown, PostgreSQL interruption/reconnect, workflow
+  dependencies/output/failure/control behavior, DLQ replay, and API ownership checks.
+- Backend unit suite: 180 passed, 2 skipped. The V8 coverage provider ran successfully;
+  configured global thresholds failed at 53.63% lines, 55.63% functions, and 79.58%
+  branches. The 80% target is not met globally.
+- Standalone runtime validation passed all four plan assertions: backend build, unit
+  tests, isolated integration tests, and `/health` HTTP 200.
+- Local throughput, latency, retries, worker concurrency, and lease recovery measurements
+  are stored in `apps/api/benchmarks/results.json`. They are machine-specific measurements,
+  not production capacity or production failover evidence.
+- Remaining reliability debt includes below-threshold global coverage, placeholder
+  worker-monitoring endpoints, and lack of multi-host/managed-service failure testing.

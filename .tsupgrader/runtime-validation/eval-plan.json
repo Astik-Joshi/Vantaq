@@ -1,0 +1,57 @@
+{
+  "projectType": "server",
+  "setup": [],
+  "assertions": [
+    {
+      "name": "backend-build",
+      "kind": "process",
+      "command": "pnpm",
+      "args": ["build"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "pnpm",
+      "args": ["test"],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "isolated-queue-workflow-integration",
+      "kind": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/test-integration.ps1"
+      ],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "health-endpoint-200",
+      "kind": "http-probe",
+      "startCommand": "pnpm",
+      "startArgs": ["dev"],
+      "env": {
+        "PORT": "3305",
+        "NODE_ENV": "test",
+        "DATABASE_URL": "postgresql://integration:integration@127.0.0.1:55432/vantaq_integration",
+        "REDIS_URL": "redis://127.0.0.1:56379",
+        "JWT_SECRET": "runtime-validation-only-secret-key-123456",
+        "JWT_REFRESH_SECRET": "runtime-validation-only-refresh-key-123456"
+      },
+      "url": "http://127.0.0.1:3305/health",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    }
+  ]
+}

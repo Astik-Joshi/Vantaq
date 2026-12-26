@@ -1,0 +1,51 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+
+# Distribution & Build Artifacts
+dist/
+.next/
+coverage/
+test-results/
+playwright-report/
+
+# Runtime artifacts
+*.db
+*.sqlite
+
+# Environment
+/.env
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# TypeScript
+*.tsbuildinfo
+.tsp-release/
+
+# Prisma
+.prisma/
+__prisma__
+
+# Docker
+.docker/
+docker-compose*.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vantaq specific
+/apps/api/dist/
+/apps/api/node_modules/

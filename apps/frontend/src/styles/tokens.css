@@ -1,0 +1,234 @@
+/* ==========================================
+   Vantaq Design Tokens — OKLCH Color Space
+   ==========================================
+   Following: rules/web/coding-style.md
+   Design tokens defined as OKLCH variables for consistent theming.
+   ========================================= */
+
+/* Color Palette — OKLCH space for perceptual uniformity */
+:root {
+  /* Brand / Primary */
+  --color-primary: oklch(68% 0.21 250);
+  --color-primary-foreground: oklch(98% 0 0);
+
+  /* Surface */
+  --color-surface: oklch(98% 0 0);
+  --color-surface-hover: oklch(95% 0.02 250);
+  --color-surface-muted: oklch(96% 0 0);
+
+  /* Text */
+  --color-text: oklch(18% 0 0);
+  --color-text-muted: oklch(55% 0.02 250);
+  --color-text-inverse: oklch(98% 0 0);
+
+  /* Status colors — semantic, not decorative */
+  --color-success: oklch(72% 0.18 145);
+  --color-warning: oklch(65% 0.18 40);
+  --color-destructive: oklch(59% 0.21 25);
+  --color-info: oklch(65% 0.15 200);
+
+  /* Background */
+  --color-background: oklch(98% 0 0);
+  --color-background-subtle: oklch(96% 0 0);
+
+  /* Border */
+  --color-border: oklch(85% 0.02 250);
+  --color-border-muted: oklch(92% 0 0);
+
+  /* Interactive */
+  --color-accent: oklch(68% 0.21 250);
+  --color-muted: oklch(12% 0.04 250);
+}
+
+/* Dark theme — automatically inverting contrast-adjacent values */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: oklch(12% 0 0);
+    --color-surface-hover: oklch(15% 0.02 250);
+    --color-surface-muted: oklch(14% 0 0);
+
+    --color-text: oklch(98% 0 0);
+    --color-text-muted: oklch(55% 0.02 250);
+    --color-text-inverse: oklch(18% 0 0);
+
+    --color-primary: oklch(72% 0.22 255);
+    --color-primary-foreground: oklch(12% 0 0);
+
+    --color-border: oklch(30% 0.04 250);
+    --color-border-muted: oklch(25% 0 0);
+
+    --color-success: oklch(68% 0.2 140);
+    --color-warning: oklch(65% 0.2 45);
+    --color-destructive: oklch(55% 0.2 30);
+    --color-info: oklch(65% 0.18 210);
+
+    --color-background: oklch(12% 0 0);
+    --color-background-subtle: oklch(14% 0 0);
+  }
+}
+
+/* ==========================================
+   Typography Scale
+   ========================================= */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-var.woff2") format("woff2 var"),
+       url("/fonts/inter-var.woff") format("woff");
+}
+
+/* CSS custom properties for typography */
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.82rem + 0.39vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.92rem + 0.4vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.04rem + 0.54vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.16rem + 0.67vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.35rem + 0.95vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 1.68rem + 1.38vw, 2.25rem);
+  --text-4xl: clamp(2.25rem, 2.04rem + 1.98vw, 3rem);
+  --text-5xl: clamp(3rem, 2.75rem + 2.8vw, 3.75rem);
+  --text-hero: clamp(3rem, 1rem + 7vw, 8rem);
+
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.05em;
+}
+
+/* ==========================================
+   Spacing Scale
+   ========================================= */
+:root {
+  --space-0: 0;
+  --space-0.5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1.5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2.5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-3.5: 0.875rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Section spacing */
+  --space-section: clamp(4rem, 3rem + 5vw, 10rem);
+}
+
+/* ==========================================
+   Radius Scale
+   ========================================= */
+:root {
+  --radius-none: 0;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-full: 9999px;
+}
+
+/* ==========================================
+   Duration & Easing
+   ========================================= */
+:root {
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+   Animation — Compositor-Friendly Properties Only
+   ========================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .will-change-auto {
+    will-change: auto;
+  }
+
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .will-change-opacity {
+    will-change: opacity;
+  }
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   Container / Layout
+   ========================================= */
+@layer utilities {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (min-width: 640px) {
+    .container { max-width: 640px; }
+  }
+
+  @media (min-width: 768px) {
+    .container { max-width: 768px; }
+  }
+
+  @media (min-width: 1024px) {
+    .container { max-width: 1024px; }
+  }
+
+  @media (min-width: 1280px) {
+    .container { max-width: 1280px; }
+  }
+
+  @media (min-width: 1536px) {
+    .container { max-width: 1920px; }
+  }
+}
+
+/* ==========================================
+   Focus States
+   ========================================= */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   Reduced Motion Preference
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  /* Remove all non-essential animations */
+  [data-reduced-motion="reduce"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
