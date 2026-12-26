@@ -39,7 +39,7 @@ export const registerHandler = async (req: Request, res: Response, next: NextFun
     res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: csrfCookieSecure,
-      sameSite: 'strict',
+      sameSite: csrfCookieSecure ? 'none' : 'lax',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     })
 
@@ -90,7 +90,7 @@ export const loginHandler = async (req: Request, res: Response, next: NextFuncti
     res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: csrfCookieSecure,
-      sameSite: 'strict',
+      sameSite: csrfCookieSecure ? 'none' : 'lax',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     })
 
@@ -166,7 +166,7 @@ export const refreshTokenHandler = async (req: Request, res: Response, next: Nex
     res.cookie('refreshToken', newRefreshToken, {
       httpOnly: true,
       secure: csrfCookieSecure,
-      sameSite: 'strict',
+      sameSite: csrfCookieSecure ? 'none' : 'lax',
       maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     })
 

@@ -12,12 +12,14 @@ export const csrfCookieSecure = process.env.CSRF_COOKIE_SECURE === 'true' ||
 // csrf returns a RequestHandler; we annotate explicitly to avoid TS inference issues
 // Both middleware instances use 'XSRF-TOKEN' cookie name to match the cookie
 // set by csrfTokenRoutes.getCsrfTokenHandler (non-HttpOnly, JS-readable)
+const cookieSameSite = csrfCookieSecure ? ('none' as const) : ('lax' as const)
+
 export const csrfAuthProtection = csurf({
   cookie: {
     key: 'XSRF-TOKEN',
     httpOnly: false,
     secure: csrfCookieSecure,
-    sameSite: 'strict' as const
+    sameSite: cookieSameSite
   },
   ignoreMethods: ['GET', 'HEAD', 'OPTIONS']
 }) as import('express').RequestHandler
@@ -27,7 +29,7 @@ export const csrfProtection = csurf({
     key: 'XSRF-TOKEN',
     httpOnly: false,
     secure: csrfCookieSecure,
-    sameSite: 'strict' as const
+    sameSite: cookieSameSite
   },
   ignoreMethods: ['GET', 'HEAD', 'OPTIONS']
 }) as import('express').RequestHandler
